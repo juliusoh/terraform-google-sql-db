@@ -73,7 +73,7 @@ resource "google_sql_database_instance" "replicas" {
       }
     }
     dynamic "insights_config" {
-      for_each = lookup(each.value, "insights_config", null) != null ? [lookup(each.value, "insights_config", null)] : var.insights_config != null ? [var.insights_config] : []
+      for_each = try(each.value.insights_config, null) != null ? [try(each.value.insights_config, null)] : var.insights_config != null ? [var.insights_config] : []
 
       content {
         query_insights_enabled  = true
